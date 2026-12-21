@@ -1,0 +1,23 @@
+# Instant run from GitHub (PyPI pending): uvx --from git+https://github.com/voni1004-png/subsync-gate-mcp.git subsync-gate-mcp
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required: []
+    properties:
+      allowedDirs:
+        type: string
+        description: "Optional allow-list of folders the server may read or write, separated by the OS path separator (SUBSYNC_GATE_ALLOWED_DIRS)."
+      enableMediaProbe:
+        type: boolean
+        default: true
+        description: "Enable optional ffprobe media duration checking (SUBSYNC_GATE_ENABLE_MEDIA_PROBE)."
+  commandFunction: |-
+    (config) => ({
+      command: "uvx",
+      args: ['--from', 'git+https://github.com/voni1004-png/subsync-gate-mcp.git', 'subsync-gate-mcp'],
+      env: {
+        ...(config.allowedDirs ? { SUBSYNC_GATE_ALLOWED_DIRS: config.allowedDirs } : {}),
+        ...(config.enableMediaProbe === false ? { SUBSYNC_GATE_ENABLE_MEDIA_PROBE: "0" } : {})
+      }
+    })

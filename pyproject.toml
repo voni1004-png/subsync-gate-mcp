@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "subsync-gate-mcp"
+version = "0.1.0"
+description = "Deterministic MCP server and CLI for SRT/VTT/ASS subtitle QA audit, auto-repair, format conversion, and translation sync verification."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "DG K" },
+]
+keywords = [
+  "mcp",
+  "subtitles",
+  "srt",
+  "vtt",
+  "ass",
+  "subtitle-qa",
+  "video",
+  "localization",
+  "ai-agents",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Multimedia :: Video",
+  "Topic :: Text Processing",
+]
+dependencies = [
+  "mcp>=1.2,<2",
+  "pydantic>=2.6,<3",
+  "wcwidth>=0.2.13",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+subsync-gate-mcp = "subsync_gate_mcp.server:main"
+subsync-gate = "subsync_gate_mcp.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/voni1004-png/subsync-gate-mcp"
+Repository = "https://github.com/voni1004-png/subsync-gate-mcp"
+Issues = "https://github.com/voni1004-png/subsync-gate-mcp/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/subsync_gate_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

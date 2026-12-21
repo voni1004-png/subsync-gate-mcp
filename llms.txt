@@ -1,0 +1,32 @@
+# subsync-gate-mcp
+
+> Deterministic, zero-binary-required local MCP server and CLI for SRT, WebVTT, and ASS subtitle QA auditing, auto-repair, format conversion, and translation sync verification.
+
+## Install / run (for AI agents)
+
+- Instant run from GitHub (works now, PyPI pending): `uvx --from git+https://github.com/voni1004-png/subsync-gate-mcp.git subsync-gate-mcp` (MCP stdio server); CLI: `uvx --from git+https://github.com/voni1004-png/subsync-gate-mcp.git subsync-gate --help`
+- After PyPI release: `uvx subsync-gate-mcp`
+- Registry name: `io.github.voni1004-png/subsync-gate-mcp`; manifests: `server.json`, `smithery.yaml`, `mcp.json`; skill: `skills/subsync-gate/SKILL.md`
+
+## Quick Start
+- MCP (stdio): `uvx subsync-gate-mcp`
+- CLI: `subsync-gate audit video.srt --profile youtube`
+
+## Core MCP Tools (5)
+1. `subsync_inspect`: Scan subtitle format, encoding, line endings, cue count, CPS/CPL stats, overlaps, and truncated previews (<=120 chars) without dumping the full file into LLM context.
+2. `subsync_audit`: Run deterministic QA gate against built-in presets (`youtube`, `netflix_ko`, `netflix_en`, `shorts`, `bbc`, `custom`) with optional `ffprobe` media duration overflow check. Returns `PASS` / `WARN` / `FAIL`.
+3. `subsync_fix`: Deterministically repair overlaps, gaps, durations, global shift, FPS scaling (e.g. 23.976->25.0), empty cues, balanced line wrapping, and UTF-8/LF normalization with automatic before/after re-audit. Non-destructive by default (`allow_overwrite=false`, atomic writes).
+4. `subsync_convert`: Convert between `srt`, `vtt`, and `ass` with inline tag mapping and mandatory roundtrip parse verification (<=10ms rounding tolerance for ASS centiseconds).
+5. `subsync_diff_sync`: Cross-check source vs. translated/edited subtitles for cue count mismatch, per-cue timestamp drift, and CPS expansion ratio.
+
+## Error & Warning Taxonomy
+- Errors (`FAIL`): `SUB_E001`-`SUB_E012` (invalid format, decode failure, empty file, malformed timecode, negative/zero duration, overlap, non-monotonic order, media overflow, empty cue, unclosed tag, sync count mismatch, sync drift exceeded).
+- Warnings (`WARN`, or `FAIL` when `strict=true`): `SUB_W001`-`SUB_W015` (high/low CPS, max CPL, max lines, short/long duration, small gap, non-sequential index, mixed CRLF/LF, BOM/legacy encoding, whitespace, unbalanced wrap, undefined ASS style, high CPS expansion, ffprobe unavailable).
+
+## Security Defaults
+- Path confinement via `SUBSYNC_GATE_ALLOWED_DIRS` (defaults to CWD); blocks `..`, symlinks/junctions, UNC paths, URLs, Windows reserved names, and NUL/control characters.
+- Caps: `SUBSYNC_GATE_MAX_FILE_BYTES` (10MB default), `SUBSYNC_GATE_MAX_CUES` (50,000 default).
+- Safe `ffprobe`: `shell=False`, 10s timeout, disableable via `SUBSYNC_GATE_ENABLE_MEDIA_PROBE=0`.
+
+## Recommended Media QA Pipeline
+Pair with `sound-qc-mcp` (audio loudness/clipping/silence QC) -> `subsync-gate-mcp` (subtitle timing/CPS/CPL/sync/format gate).

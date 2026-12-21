@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "subsync-gate": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/voni1004-png/subsync-gate-mcp.git",
+        "subsync-gate-mcp"
+      ],
+      "env": {
+        "SUBSYNC_GATE_ALLOWED_DIRS": "."
+      }
+    },
+    "subsync-gate-pypi": {
+      "command": "uvx",
+      "args": [
+        "subsync-gate-mcp"
+      ],
+      "env": {
+        "SUBSYNC_GATE_ALLOWED_DIRS": "."
+      }
+    }
+  }
+}

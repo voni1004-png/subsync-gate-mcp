@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.voni1004-png/subsync-gate-mcp",
+  "title": "Subsync Gate MCP",
+  "description": "Deterministic SRT/VTT/ASS subtitle QA audit, auto-repair, format conversion, and translation sync verification for AI agents.",
+  "version": "0.1.0",
+  "websiteUrl": "https://github.com/voni1004-png/subsync-gate-mcp",
+  "repository": {
+    "url": "https://github.com/voni1004-png/subsync-gate-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "subsync-gate-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SUBSYNC_GATE_ALLOWED_DIRS",
+          "description": "Optional OS-separated allow-list of folders the server may read or write (defaults to current working directory).",
+          "isRequired": false
+        },
+        {
+          "name": "SUBSYNC_GATE_ENABLE_MEDIA_PROBE",
+          "description": "Set to 0 to disable optional ffprobe media duration checking (default: 1).",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}
