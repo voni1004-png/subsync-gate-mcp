@@ -3,6 +3,8 @@
 
 [![Subsync Gate MCP on Glama](https://glama.ai/mcp/servers/voni1004-png/subsync-gate-mcp/badges/score.svg)](https://glama.ai/mcp/servers/voni1004-png/subsync-gate-mcp)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-voni1004-png-subsync-gate-mcp-bd3adfb9/badge.svg)](https://www.tensorblock.co/mcp/servers/github-voni1004-png-subsync-gate-mcp-bd3adfb9)
+
 **Deterministic MCP server and CLI for SRT / WebVTT / ASS subtitle QA auditing, auto-repair, format conversion, and translation sync verification.**
 
 Zero external binaries required for core execution — runs 100% locally via `uvx subsync-gate-mcp`. Optional `ffprobe` integration automatically checks subtitle overflow against video/audio duration when available.
