@@ -1,5 +1,7 @@
 # subsync-gate-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-voni1004-png-subsync-gate-mcp-bd3adfb9/badge.svg)](https://www.tensorblock.co/mcp/servers/github-voni1004-png-subsync-gate-mcp-bd3adfb9)
+
 **SRT · WebVTT · ASS 자막의 결정론적 QA 감사, 자동 보정, 포맷 변환, 번역 싱크 교차 검증을 제공하는 로컬 MCP 서버 및 CLI입니다.**
 
 외부 시스템 바이너리 없이 순수 Python만으로 `uvx subsync-gate-mcp` 한 줄로 100% 로컬 실행됩니다. `ffprobe`가 설치된 환경에서는 영상/오디오 길이를 초과하는 자막까지 자동으로 검증합니다.
